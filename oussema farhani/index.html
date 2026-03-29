@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oussema Farhani | Elite Professional Coaching</title>
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cyan: '#00f2ff',
+                        green: '#00ff88',
+                        dark: '#050505',
+                        glass: 'rgba(255, 255, 255, 0.05)',
+                    },
+                    fontFamily: {
+                        heading: ['Montserrat', 'sans-serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'neon-cyan': '0 0 15px rgba(0, 242, 255, 0.4)',
+                        'neon-green': '0 0 15px rgba(0, 255, 136, 0.4)',
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & FontAwesome -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Montserrat:wght@700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style type="text/css">
+        @layer base {
+            body {
+                background-color: #050505;
+                color: #ffffff;
+                font-family: 'Inter', sans-serif;
+                overflow-x: hidden;
+            }
+
+            body::selection {
+                background-color: #00f2ff;
+                color: #000;
+            }
+        }
+
+        @layer components {
+            .glass-card {
+                background-color: rgba(255, 255, 255, 0.05);
+                backdrop-filter: blur(16px);
+                -webkit-backdrop-filter: blur(16px);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 1.5rem;
+                transition: all 0.5s ease;
+            }
+
+            .cyber-frame {
+                border: 1px solid rgba(0, 242, 255, 0.3);
+                border-radius: 1rem;
+                overflow: hidden;
+                position: relative;
+                box-shadow: 0 0 20px rgba(0, 242, 255, 0.1);
+            }
+
+            .nav-link {
+                font-size: 0.75rem;
+                font-weight: 700;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+                color: rgba(255, 255, 255, 0.5);
+                transition: all 0.3s ease;
+            }
+
+            .nav-link:hover {
+                color: #00f2ff;
+            }
+
+            .btn-elite {
+                padding: 1rem 2rem;
+                font-weight: 900;
+                text-transform: uppercase;
+                letter-spacing: 0.1em;
+                border-radius: 0.75rem;
+                transition: all 0.3s ease;
+            }
+
+            .btn-elite:hover {
+                transform: translateY(-4px);
+            }
+
+            .btn-elite:active {
+                transform: scale(0.95);
+            }
+
+            .cyber-input {
+                background-color: rgba(0, 0, 0, 0.5);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+                border-radius: 1rem;
+                padding: 1.25rem;
+                color: white;
+                transition: all 0.3s ease;
+            }
+
+            .cyber-input:focus {
+                outline: none;
+                border-color: #00ff88;
+                box-shadow: 0 0 0 2px rgba(0, 255, 136, 0.2);
+            }
+
+            .cyber-input::placeholder {
+                opacity: 0.2;
+            }
+        }
+
+        @layer utilities {
+            .hero-gradient {
+                background: radial-gradient(circle at center, #111 0%, #050505 100%);
+            }
+
+            .text-glow-cyan {
+                text-shadow: 0 0 10px rgba(0, 242, 255, 0.6);
+            }
+
+            .text-glow-green {
+                text-shadow: 0 0 10px rgba(0, 255, 136, 0.6);
+            }
+        }
+
+        /* Custom Keyframes */
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-15px);
+            }
+        }
+
+        .animate-float {
+            animation: float 5s ease-in-out infinite;
+        }
+
+        #nav-menu {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #nav-menu.active {
+            max-height: 600px;
+        }
+
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+
+        /* Marquee Animation */
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+
+        .animate-marquee {
+            display: flex;
+            width: max-content;
+            animation: marquee 20s linear infinite;
+        }
+
+        .marquee-container {
+            overflow: hidden;
+            background: #050505;
+            border-top: 1px solid rgba(0, 242, 255, 0.3);
+            border-bottom: 1px solid rgba(0, 242, 255, 0.3);
+            padding: 12px 0;
+            white-space: nowrap;
+        }
+    </style>
+</head>
+
+<body class="hero-gradient">
+
+    <!-- NAVBAR -->
+    <header class="fixed top-0 left-0 w-full z-[9999] bg-[#050505]/80 backdrop-blur-xl border-b border-white/5">
+        <div class="container mx-auto px-6 h-20 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3">
+                <img src="img/logo.png" alt="Logo" class="w-10">
+                <span class="font-heading font-black text-xl uppercase tracking-tighter block">Oussema
+                    Farhani</span>
+            </a>
+
+            <nav class="hidden lg:flex items-center gap-10 absolute left-1/2 -translate-x-1/2">
+                <a href="#results" class="nav-link" data-i18n="nav_results">Results</a>
+                <a href="#coaching" class="nav-link" data-i18n="nav_coaching">Coaching</a>
+                <a href="#assessment" class="nav-link" data-i18n="nav_assessment">Assessment</a>
+                <a href="#shop" class="nav-link" data-i18n="nav_shop">Shop</a>
+                <a href="#contact" class="nav-link" data-i18n="nav_contact">Contact</a>
+            </nav>
+
+            <div class="flex items-center gap-6">
+                <div class="relative" id="lang-switcher">
+                    <button
+                        class="flex items-center gap-2 px-3 py-2 bg-white/5 border border-white/10 rounded-xl hover:border-cyan/50 transition-all"
+                        id="lang-trigger">
+                        <img src="img/us.png" alt="Flag" class="w-5" id="display-flag">
+                        <span class="text-[10px] font-black uppercase" id="display-lang">EN</span>
+                        <i class="fa-solid fa-chevron-down text-[10px] opacity-40"></i>
+                    </button>
+                    <ul class="absolute top-[120%] right-0 w-32 bg-[#0d0d0d] border border-cyan/30 rounded-2xl overflow-hidden shadow-2xl transition-all duration-300 transform scale-95 opacity-0 pointer-events-none z-10"
+                        id="lang-list">
+                        <li data-lang="en"
+                            class="flex items-center gap-3 px-4 py-3 hover:bg-cyan/10 cursor-pointer text-[10px] font-black uppercase">
+                            <img src="img/us.png" class="w-5"> <span>EN</span>
+                        </li>
+                        <li data-lang="fr"
+                            class="flex items-center gap-3 px-4 py-3 hover:bg-cyan/10 cursor-pointer text-[10px] font-black uppercase">
+                            <img src="img/france.png" class="w-5"> <span>FR</span>
+                        </li>
+                        <li data-lang="de"
+                            class="flex items-center gap-3 px-4 py-3 hover:bg-cyan/10 cursor-pointer text-[10px] font-black uppercase">
+                            <img src="img/germany.png" class="w-5"> <span>DE</span>
+                        </li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/21628375844" target="_blank"
+                    class="hidden lg:flex px-6 py-3 bg-gradient-to-r from-cyan to-green text-black font-black text-[10px] uppercase rounded-xl hover:shadow-neon-cyan"
+                    data-i18n="book_call">Book a Call</a>
+                <button class="lg:hidden flex flex-col gap-1.5 p-2 pr-0" id="menu-btn">
+                    <span class="w-7 h-0.5 bg-green rounded-full transition-all"></span>
+                    <span class="w-7 h-0.5 bg-green rounded-full transition-all"></span>
+                    <span class="w-7 h-0.5 bg-green rounded-full transition-all"></span>
+                </button>
+            </div>
+        </div>
+        <nav class="lg:hidden bg-[#0d0d0d]/95 backdrop-blur-2xl border-b border-white/5" id="nav-menu">
+            <div class="flex flex-col items-center py-10 gap-6">
+                <a href="#results" class="text-lg font-bold uppercase text-white/70" data-i18n="nav_results">Results</a>
+                <a href="#coaching" class="text-lg font-bold uppercase text-white/70"
+                    data-i18n="nav_coaching">Coaching</a>
+                <a href="#assessment" class="text-lg font-bold uppercase text-white/70"
+                    data-i18n="nav_assessment">Assessment</a>
+                <a href="#shop" class="text-lg font-bold uppercase text-white/70" data-i18n="nav_shop">Shop</a>
+                <a href="#contact" class="text-lg font-bold uppercase text-white/70" data-i18n="nav_contact">Contact</a>
+                <a href="https://wa.me/21628375844" target="_blank"
+                    class="mt-4 px-12 py-4 bg-gradient-to-r from-cyan to-green text-black font-black uppercase rounded-2xl"
+                    data-i18n="book_call">Book a Call</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="min-h-screen flex items-center pt-24">
+        <div class="container mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="hero-content" data-sr>
+                <h1 class="font-heading text-5xl md:text-8xl font-black leading-[0.9] mb-8" data-i18n="hero_title">
+                    TRANSFORM YOUR <br><span class="text-green text-glow-green">PHYSIQUE</span> <br><span
+                        class="text-cyan text-glow-cyan">TODAY</span>
+                </h1>
+                <p class="text-lg text-white/40 mb-10 max-w-lg leading-relaxed" data-i18n="hero_subtitle">Elite online
+                    coaching designed to build muscle, burn fat, and create sustainable lifestyle changes.</p>
+                <div class="flex flex-wrap gap-5">
+                    <a href="#results" class="btn-elite bg-green text-black hover:shadow-neon-green"
+                        data-i18n="hero_btn_results">See Results</a>
+                    <a href="#assessment" class="btn-elite border-2 border-cyan text-cyan hover:bg-cyan/10"
+                        data-i18n="nav_assessment">Take Assessment</a>
+                </div>
+            </div>
+            <div class="relative flex justify-center lg:justify-end" data-sr>
+                <div class="absolute inset-0 bg-cyan/10 blur-[150px] pointer-events-none"></div>
+                <img src="img/hero.png" alt="Oussema"
+                    class="w-full max-w-lg animate-float drop-shadow-[0_0_50px_rgba(0,242,255,0.3)]">
+            </div>
+        </div>
+    </section>
+
+    <!-- MARQUEE BAR -->
+    <div class="marquee-container">
+        <div class="animate-marquee">
+            <span class="text-green font-black uppercase tracking-[0.2em] text-xs px-4" data-i18n="marquee_text">
+                🔥 500+ TRUSTED CLIENTS • ELITE COACHING • REAL TRANSFORMATIONS • 24/7 SUPPORT •&nbsp;
+            </span>
+            <span class="text-green font-black uppercase tracking-[0.2em] text-xs px-4" data-i18n="marquee_text">
+                🔥 500+ TRUSTED CLIENTS • ELITE COACHING • REAL TRANSFORMATIONS • 24/7 SUPPORT •&nbsp;
+            </span>
+            <span class="text-green font-black uppercase tracking-[0.2em] text-xs px-4" data-i18n="marquee_text">
+                🔥 500+ TRUSTED CLIENTS • ELITE COACHING • REAL TRANSFORMATIONS • 24/7 SUPPORT •&nbsp;
+            </span>
+            <span class="text-green font-black uppercase tracking-[0.2em] text-xs px-4" data-i18n="marquee_text">
+                🔥 500+ TRUSTED CLIENTS • ELITE COACHING • REAL TRANSFORMATIONS • 24/7 SUPPORT •&nbsp;
+            </span>
+        </div>
+    </div>
+
+    <!-- SUCCESS STORIES -->
+    <section id="results" class="py-32">
+        <div class="container mx-auto px-6">
+            <h2 class="font-heading text-4xl md:text-6xl font-black text-center uppercase tracking-widest mb-24" data-sr
+                data-i18n="section_results">
+                <span class="text-green">Success</span> <span class="text-cyan">Stories</span>
+            </h2>
+            <div class="grid grid-cols-2 gap-6 md:gap-10 max-w-6xl mx-auto">
+                <div class="relative group" data-sr>
+                    <div class="cyber-frame group-hover:border-cyan transition-all duration-700">
+                        <img src="img/trans1.jpeg"
+                            class="w-full aspect-square object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div
+                            class="absolute bottom-4 right-4 bg-cyan text-black text-[9px] font-black px-3 py-1.5 rounded-lg flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check"></i> <span data-i18n="badge_success"
+                                class="uppercase">Verified</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group" data-sr>
+                    <div class="cyber-frame group-hover:border-cyan transition-all duration-700">
+                        <img src="img/trans2.jpeg"
+                            class="w-full aspect-square object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div
+                            class="absolute bottom-4 right-4 bg-cyan text-black text-[9px] font-black px-3 py-1.5 rounded-lg flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check"></i> <span data-i18n="badge_success"
+                                class="uppercase">Verified</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group" data-sr>
+                    <div class="cyber-frame group-hover:border-cyan transition-all duration-700">
+                        <img src="img/trans3.jpeg"
+                            class="w-full aspect-square object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div
+                            class="absolute bottom-4 right-4 bg-cyan text-black text-[9px] font-black px-3 py-1.5 rounded-lg flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check"></i> <span data-i18n="badge_success"
+                                class="uppercase">Verified</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group" data-sr>
+                    <div class="cyber-frame group-hover:border-cyan transition-all duration-700">
+                        <img src="img/trans4.jpeg"
+                            class="w-full aspect-square object-cover transition-transform duration-700 group-hover:scale-110">
+                        <div
+                            class="absolute bottom-4 right-4 bg-cyan text-black text-[9px] font-black px-3 py-1.5 rounded-lg flex items-center gap-2">
+                            <i class="fa-solid fa-circle-check"></i> <span data-i18n="badge_success"
+                                class="uppercase">Verified</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CLIENT FEEDBACK (THE PROOF) -->
+    <section id="feedback" class="py-32 bg-white/2">
+        <div class="container mx-auto px-6">
+            <h2 class="font-heading text-4xl md:text-6xl font-black text-center uppercase tracking-widest mb-24"
+                data-sr>
+                <span class="text-green">Client</span> <span class="text-cyan">Results</span>
+            </h2>
+            <div class="grid grid-cols-2 gap-6 md:gap-10 max-w-6xl mx-auto">
+                <div class="relative group" data-sr>
+                    <div class="cyber-frame group-hover:border-cyan transition-all duration-700">
+                        <img src="img/comment (1).jpeg" alt="Feedback 1"
+                            class="w-full h-auto transition-transform duration-700 group-hover:scale-105">
+                        <div
+                            class="absolute bottom-4 right-4 bg-green text-black text-[8px] font-black px-3 py-1.5 rounded-lg flex items-center gap-2 uppercase tracking-tighter shadow-2xl">
+                            <i class="fa-solid fa-star"></i> <span data-i18n="verified_trans">Verified
+                                Transformation</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group" data-sr>
+                    <div class="cyber-frame group-hover:border-cyan transition-all duration-700">
+                        <img src="img/comment (2).jpeg" alt="Feedback 2"
+                            class="w-full h-auto transition-transform duration-700 group-hover:scale-105">
+                        <div
+                            class="absolute bottom-4 right-4 bg-green text-black text-[8px] font-black px-3 py-1.5 rounded-lg flex items-center gap-2 uppercase tracking-tighter shadow-2xl">
+                            <i class="fa-solid fa-star"></i> <span data-i18n="verified_trans">Verified
+                                Transformation</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group" data-sr>
+                    <div class="cyber-frame group-hover:border-cyan transition-all duration-700">
+                        <img src="img/comment (3).jpeg" alt="Feedback 3"
+                            class="w-full h-auto transition-transform duration-700 group-hover:scale-105">
+                        <div
+                            class="absolute bottom-4 right-4 bg-green text-black text-[8px] font-black px-3 py-1.5 rounded-lg flex items-center gap-2 uppercase tracking-tighter shadow-2xl">
+                            <i class="fa-solid fa-star"></i> <span data-i18n="verified_trans">Verified
+                                Transformation</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative group" data-sr>
+                    <div class="cyber-frame group-hover:border-cyan transition-all duration-700">
+                        <img src="img/comment (4).jpeg" alt="Feedback 4"
+                            class="w-full h-auto transition-transform duration-700 group-hover:scale-105">
+                        <div
+                            class="absolute bottom-4 right-4 bg-green text-black text-[8px] font-black px-3 py-1.5 rounded-lg flex items-center gap-2 uppercase tracking-tighter shadow-2xl">
+                            <i class="fa-solid fa-star"></i> <span data-i18n="verified_trans">Verified
+                                Transformation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COACHING SERVICES -->
+    <section id="coaching" class="py-32">
+        <div class="container mx-auto px-6">
+            <h2 class="font-heading text-4xl md:text-6xl font-black text-center uppercase tracking-widest mb-24" data-sr
+                data-i18n="section_coaching">
+                <span class="text-green">Coaching</span> <span class="text-cyan">Services</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10">
+                <!-- CARD 1: Workout Plan -->
+                <div class="glass-card p-12 text-center group relative" data-sr>
+                    <div
+                        class="absolute -top-4 right-6 bg-cyan text-black text-[10px] font-black px-4 py-1.5 rounded-full shadow-[0_0_15px_rgba(0,242,255,0.5)] z-10 animate-pulse">
+                        50 DT - 100 DT</div>
+                    <div
+                        class="w-20 h-20 bg-cyan/10 rounded-full flex items-center justify-center mx-auto mb-10 group-hover:bg-cyan group-hover:text-black transition-all">
+                        <i class="fa-solid fa-dumbbell text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-black mb-6" data-i18n="card_pt">Workout Plan (All Sports)</h3>
+                    <p class="text-white/40 mb-10 leading-relaxed text-sm" data-i18n="card_pt_desc">Custom training
+                        programs for all types of sports, designed for your specific goals.</p>
+                    <a href="https://wa.me/21628375844?text=Hello%20Coach%20Oussema,%20I%20want%20the%20Workout%20Plan"
+                        target="_blank"
+                        class="block w-full py-4 border-2 border-cyan/30 text-cyan font-black uppercase rounded-2xl hover:bg-cyan hover:text-black transition-all"
+                        data-i18n="buy_now">Buy Now</a>
+                </div>
+
+                <!-- CARD 2: Elite Online Coaching (Highlighted) -->
+                <div class="glass-card p-12 text-center relative border-green shadow-neon-green group md:-translate-y-8"
+                    data-sr>
+                    <div
+                        class="absolute -top-5 left-1/2 -translate-x-1/2 bg-green text-black text-[9px] font-black px-5 py-2 rounded-full uppercase tracking-tighter shadow-xl">
+                        Elite Choice</div>
+                    <div
+                        class="w-20 h-20 bg-green/10 rounded-full flex items-center justify-center mx-auto mb-10 group-hover:bg-green group-hover:text-black transition-all">
+                        <i class="fa-solid fa-video text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-black mb-6" data-i18n="card_online">Elite Online Coaching</h3>
+                    <p class="text-white/40 mb-10 leading-relaxed text-sm" data-i18n="card_online_desc">Full digital
+                        transformation with daily follow-ups. Includes optional Zoom or without zoom sessions for
+                        technique correction.</p>
+                    <a href="https://wa.me/21628375844?text=Hello%20Coach%20Oussema,%20I%20want%20Online%20Coaching"
+                        target="_blank"
+                        class="block w-full py-4 bg-green text-black font-black uppercase rounded-2xl hover:shadow-neon-green"
+                        data-i18n="buy_now">Buy Now</a>
+                </div>
+
+                <!-- CARD 3: Nutrition -->
+                <div class="glass-card p-12 text-center group" data-sr>
+                    <div
+                        class="w-20 h-20 bg-cyan/10 rounded-full flex items-center justify-center mx-auto mb-10 group-hover:bg-cyan group-hover:text-black transition-all">
+                        <i class="fa-solid fa-apple-whole text-3xl"></i>
+                    </div>
+                    <h3 class="text-2xl font-black mb-6" data-i18n="card_nutrition">Sport & Therapeutic Nutrition</h3>
+                    <p class="text-white/40 mb-10 leading-relaxed text-sm" data-i18n="card_nutrition_desc">Fundamentals
+                        of personalized nutrition and therapeutic protocols to optimize health and performance.</p>
+                    <a href="https://wa.me/21628375844?text=Hello%20Coach%20Oussema,%20I%20want%20the%20Nutrition%20Plan"
+                        target="_blank"
+                        class="block w-full py-4 border-2 border-cyan/30 text-cyan font-black uppercase rounded-2xl hover:bg-cyan hover:text-black transition-all"
+                        data-i18n="buy_now">Buy Now</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEEP ASSESSMENT FORM -->
+    <section id="assessment" class="py-32 bg-white/2 overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto glass-card p-10 md:p-16 relative" data-sr>
+                <!-- Progress Bar -->
+                <div class="absolute top-0 left-0 w-full h-1.5 bg-white/5 rounded-t-3xl overflow-hidden">
+                    <div id="form-progress"
+                        class="h-full bg-gradient-to-r from-cyan to-green transition-all duration-500 w-0 shadow-neon-green">
+                    </div>
+                </div>
+
+                <h2 class="font-heading text-4xl font-black text-center uppercase tracking-widest mt-6 mb-16"
+                    data-i18n="assessment_title">
+                    <span class="text-green">Deep</span> <span class="text-cyan">Assessment</span>
+                </h2>
+
+                <form id="assessment-form" class="space-y-12">
+                    <!-- Block 1: Physical Bio -->
+                    <div class="space-y-6">
+                        <h3 class="text-xs uppercase font-black text-white/40 flex items-center gap-3"><span
+                                class="w-8 h-px bg-white/20"></span> <span data-i18n="form_block1">Block 1: Physical
+                                Bio</span></h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="flex flex-col gap-3">
+                                <label class="text-[9px] uppercase font-black text-cyan tracking-widest ml-1"
+                                    data-i18n="form_metabolism">Metabolism
+                                    Type</label>
+                                <select id="metabolism" class="cyber-input appearance-none cursor-pointer">
+                                    <option value="Fast">Fast Metabolism</option>
+                                    <option value="Normal">Normal Metabolism</option>
+                                    <option value="Slow">Slow Metabolism</option>
+                                </select>
+                            </div>
+                            <div class="flex flex-col gap-3">
+                                <label class="text-[9px] uppercase font-black text-cyan tracking-widest ml-1"
+                                    data-i18n="form_diseases">Pathologies/Diseases</label>
+                                <input type="text" id="diseases" placeholder="None" class="cyber-input">
+                            </div>
+                            <div class="flex flex-col gap-3">
+                                <label class="text-[9px] uppercase font-black text-cyan tracking-widest ml-1"
+                                    data-i18n="form_injuries">Old
+                                    Injuries</label>
+                                <input type="text" id="injuries" placeholder="None" class="cyber-input">
+                            </div>
+                            <div class="flex flex-col gap-3">
+                                <label class="text-[9px] uppercase font-black text-cyan tracking-widest ml-1"
+                                    data-i18n="form_allergies">Allergies</label>
+                                <input type="text" id="allergies" placeholder="None" class="cyber-input">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Block 2: Lifestyle & Energy -->
+                    <div class="space-y-6">
+                        <h3 class="text-xs uppercase font-black text-white/40 flex items-center gap-3"><span
+                                class="w-8 h-px bg-white/20"></span> <span data-i18n="form_block2">Block 2: Lifestyle &
+                                Energy</span></h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="flex flex-col gap-3">
+                                <label class="text-[9px] uppercase font-black text-cyan tracking-widest ml-1"
+                                    data-i18n="form_sleep_cycle">Wake up /
+                                    Sleep Time</label>
+                                <input type="text" id="sleep_time" placeholder="e.g. 7am - 11pm" class="cyber-input">
+                            </div>
+                            <div class="flex flex-col gap-3">
+                                <label class="text-[9px] uppercase font-black text-cyan tracking-widest ml-1"
+                                    data-i18n="form_train_time">Training
+                                    Time Preference</label>
+                                <input type="text" id="training_time" placeholder="e.g. 6pm" class="cyber-input">
+                            </div>
+                            <div class="flex flex-col gap-3">
+                                <label class="text-[9px] uppercase font-black text-cyan tracking-widest ml-1"
+                                    data-i18n="form_sleep_qual">Sleep
+                                    Quality (1-10)</label>
+                                <input type="number" id="sleep_quality" min="1" max="10" placeholder="Rating"
+                                    class="cyber-input">
+                            </div>
+                            <div class="flex flex-col gap-3">
+                                <label class="text-[9px] uppercase font-black text-cyan tracking-widest ml-1"
+                                    data-i18n="form_energy">Energy
+                                    Level (1-10)</label>
+                                <input type="number" id="energy" min="1" max="10" placeholder="Rating"
+                                    class="cyber-input">
+                            </div>
+                            <div class="flex flex-col gap-3">
+                                <label class="text-[9px] uppercase font-black text-cyan tracking-widest ml-1"
+                                    data-i18n="form_fatigue">Chronic
+                                    Fatigue?</label>
+                                <select id="fatigue" class="cyber-input appearance-none cursor-pointer">
+                                    <option value="No">No</option>
+                                    <option value="Yes">Yes</option>
+                                </select>
+                            </div>
+                            <div class="flex flex-col gap-3">
+                                <label class="text-[9px] uppercase font-black text-cyan tracking-widest ml-1"
+                                    data-i18n="form_stress">Stress
+                                    Level (1-10)</label>
+                                <input type="number" id="stress" min="1" max="10" placeholder="Rating"
+                                    class="cyber-input">
+                            </div>
+                            <div class="flex flex-col gap-3">
+                                <label class="text-[9px] uppercase font-black text-cyan tracking-widest ml-1"
+                                    data-i18n="form_lifestyle">Lifestyle
+                                    Type</label>
+                                <input type="text" id="lifestyle" placeholder="Active, Sedentary, etc."
+                                    class="cyber-input">
+                            </div>
+                            <div class="flex flex-col gap-3">
+                                <label class="text-[9px] uppercase font-black text-cyan tracking-widest ml-1"
+                                    data-i18n="form_work">Work
+                                    Type</label>
+                                <input type="text" id="work" placeholder="Mental, Physical, Desk" class="cyber-input">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Block 3: Nutrition & Habits -->
+                    <div class="space-y-6">
+                        <h3 class="text-xs uppercase font-black text-white/40 flex items-center gap-3"><span
+                                class="w-8 h-px bg-white/20"></span> <span data-i18n="form_block3">Block 3: Nutrition &
+                                Habits</span></h3>
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                            <div class="flex flex-col gap-2">
+                                <label class="text-[8px] uppercase font-black text-cyan tracking-tighter ml-1"
+                                    data-i18n="form_dairy">Dairy?</label>
+                                <select id="dairy" class="cyber-input p-3 text-xs">
+                                    <option value="Yes">Yes</option>
+                                    <option value="No">No</option>
+                                </select>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="text-[8px] uppercase font-black text-cyan tracking-tighter ml-1"
+                                    data-i18n="form_gluten">Gluten?</label>
+                                <select id="gluten" class="cyber-input p-3 text-xs">
+                                    <option value="Yes">Yes</option>
+                                    <option value="No">No</option>
+                                </select>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="text-[8px] uppercase font-black text-cyan tracking-tighter ml-1"
+                                    data-i18n="form_sugar">Sugar?</label>
+                                <select id="sugar" class="cyber-input p-3 text-xs">
+                                    <option value="Yes">Yes</option>
+                                    <option value="No">No</option>
+                                </select>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                <label class="text-[8px] uppercase font-black text-cyan tracking-tighter ml-1"
+                                    data-i18n="form_hydration">Water/Day</label>
+                                <input type="text" id="water" placeholder="Liters" class="cyber-input p-3 text-xs">
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-6">
+                            <div class="flex flex-col gap-3">
+                                <label class="text-[9px] uppercase font-black text-cyan tracking-widest ml-1"
+                                    data-i18n="form_habits">Smoking /
+                                    Alcohol / Stimulants</label>
+                                <input type="text" id="habits" placeholder="Frequency" class="cyber-input">
+                            </div>
+                            <div class="flex flex-col gap-3">
+                                <label class="text-[9px] uppercase font-black text-cyan tracking-widest ml-1"
+                                    data-i18n="form_digestion">Digestive
+                                    Issues?</label>
+                                <input type="text" id="digestion" placeholder="Bloating, Pain, etc."
+                                    class="cyber-input">
+                            </div>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <label class="text-[9px] uppercase font-black text-cyan tracking-widest ml-1"
+                                data-i18n="form_diet">Typical Diet
+                                Example</label>
+                            <textarea id="diet" rows="3" placeholder="What you eat in a day..."
+                                class="cyber-input"></textarea>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <label class="text-[9px] uppercase font-black text-cyan tracking-widest ml-1"
+                                data-i18n="form_dislikes">Foods You
+                                Dislike</label>
+                            <textarea id="disliked" rows="2" placeholder="Unpleasant foods..."
+                                class="cyber-input"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Block 4: Training History -->
+                    <div class="space-y-6">
+                        <h3 class="text-xs uppercase font-black text-white/40 flex items-center gap-3"><span
+                                class="w-8 h-px bg-white/20"></span> <span data-i18n="form_block4">Block 4: Training
+                                History</span></h3>
+                        <div class="flex flex-col gap-3">
+                            <label class="text-[9px] uppercase font-black text-cyan tracking-widest ml-1"
+                                data-i18n="form_history">Typical
+                                Training Example</label>
+                            <textarea id="training_history" rows="3" placeholder="Push, Pull, Legs, Cardio..."
+                                class="cyber-input"></textarea>
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <label class="text-[9px] uppercase font-black text-cyan tracking-widest ml-1"
+                                data-i18n="form_difficulties">Exercises to
+                                Avoid / Difficulties</label>
+                            <textarea id="avoid_ex" rows="2" placeholder="Squats hurt back, etc."
+                                class="cyber-input"></textarea>
+                        </div>
+                    </div>
+
+                    <button type="button" onclick="sendAssessment()"
+                        class="w-full py-6 bg-gradient-to-r from-cyan to-green text-black font-black uppercase text-xl rounded-2xl shadow-neon-green hover:scale-[1.01] transition-all"
+                        data-i18n="form_btn_assess">Send
+                        Assessment to Coach</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- CALCULATOR -->
+    <section id="calculator" class="py-32">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto glass-card p-10 md:p-20 relative overflow-hidden" data-sr>
+                <div class="absolute -top-20 -right-20 w-64 h-64 bg-cyan/5 rounded-full blur-[100px]"></div>
+                <h2 class="font-heading text-4xl font-black text-center uppercase tracking-widest mb-16"
+                    data-i18n="calc_title">
+                    <span class="text-green">Body</span> <span class="text-cyan">Estimator</span>
+                </h2>
+                <form id="calc-form" class="space-y-8">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div class="flex flex-col gap-3">
+                            <label class="text-[10px] uppercase font-black text-cyan tracking-widest ml-1"
+                                data-i18n="calc_weight">Current Weight (kg)</label>
+                            <input type="number" id="weight" placeholder="75" required class="cyber-input font-bold">
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <label class="text-[10px] uppercase font-black text-cyan tracking-widest ml-1"
+                                data-i18n="calc_target">Target Weight (kg)</label>
+                            <input type="number" id="target-weight" placeholder="70" required
+                                class="cyber-input font-bold">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="flex flex-col gap-3">
+                            <label class="text-[10px] uppercase font-black text-cyan tracking-widest ml-1"
+                                data-i18n="calc_height">Height (cm)</label>
+                            <input type="number" id="height" placeholder="180" required class="cyber-input font-bold">
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <label class="text-[10px] uppercase font-black text-cyan tracking-widest ml-1"
+                                data-i18n="calc_age">Age</label>
+                            <input type="number" id="age" placeholder="25" required class="cyber-input font-bold">
+                        </div>
+                        <div class="flex flex-col gap-3">
+                            <label
+                                class="text-[10px] uppercase font-black text-cyan tracking-widest ml-1">Gender</label>
+                            <select id="gender" class="cyber-input appearance-none font-bold">
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="flex flex-col gap-3">
+                        <label class="text-[10px] uppercase font-black text-cyan tracking-widest ml-1"
+                            data-i18n="calc_activity">Activity Level</label>
+                        <select id="activity" class="cyber-input appearance-none font-bold">
+                            <option value="1.2" data-i18n="activity_sedentary">Sedentary (Office job)</option>
+                            <option value="1.375" data-i18n="activity_light">Light (1-2 days/wk)</option>
+                            <option value="1.55" data-i18n="activity_moderate">Moderate (3-5 days/wk)</option>
+                            <option value="1.725" data-i18n="activity_very">Very Active (6-7 days/wk)</option>
+                        </select>
+                    </div>
+                    <button type="submit"
+                        class="w-full py-6 bg-green text-black font-black uppercase tracking-widest rounded-2xl hover:shadow-neon-green"
+                        data-i18n="calc_btn">Analyze Body Stats</button>
+                </form>
+                <div id="calc-result"
+                    class="hidden mt-16 p-10 bg-black/40 rounded-[2rem] border border-white/5 space-y-10 animate-fade-in relative">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <div class="text-center">
+                            <h4 class="text-[9px] uppercase tracking-widest text-white/40 mb-2" data-i18n="res_cals">
+                                Daily Calories</h4>
+                            <p id="res-val" class="text-2xl font-black text-cyan">--</p>
+                        </div>
+                        <div class="text-center">
+                            <h4 class="text-[9px] uppercase tracking-widest text-white/40 mb-2" data-i18n="res_bmi">BMI
+                                Score</h4>
+                            <p id="res-bmi-val" class="text-2xl font-black text-green">--</p>
+                        </div>
+                        <div class="text-center">
+                            <h4 class="text-[9px] uppercase tracking-widest text-white/40 mb-2" data-i18n="res_status">
+                                Status</h4>
+                            <p id="res-status-val" class="font-bold">--</p>
+                        </div>
+                        <div class="text-center">
+                            <h4 class="text-[9px] uppercase tracking-widest text-white/40 mb-2"
+                                data-i18n="res_timeline">Timeline</h4>
+                            <p id="res-time" class="font-bold text-cyan">--</p>
+                        </div>
+                    </div>
+                    <div class="p-8 bg-green/5 border border-green/20 rounded-[1.5rem] text-center">
+                        <span class="text-[10px] uppercase font-black text-green/60 mb-2 block"
+                            data-i18n="res_prog">Recommended Program</span>
+                        <p id="res-prog-val" class="text-2xl font-black text-green uppercase italic">--</p>
+                    </div>
+                    <a href="https://wa.me/21628375844" target="_blank"
+                        class="block w-full py-6 bg-gradient-to-r from-cyan to-green text-black font-black uppercase text-center rounded-[1.5rem]"
+                        data-i18n="book_call">Consultative Analysis</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SHOP (STRICT 2-COL) -->
+    <section id="shop" class="py-32">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16" data-sr>
+                <h2 class="font-heading text-4xl md:text-6xl font-black uppercase tracking-widest mb-4">
+                    <span data-i18n="section_shop">Mindset <span
+                            class="text-cyan text-glow-cyan">Nutrition</span></span>
+                </h2>
+
+            </div>
+            <div class="grid grid-cols-2 gap-4 md:gap-10 max-w-5xl mx-auto">
+                <div class="glass-card p-6 md:p-10 text-center group" data-sr data-product="ON creatine 634gr">
+                    <div class="mb-8 overflow-hidden rounded-2xl bg-black/50 p-6 md:p-10"><img src="img/product1.png"
+                            class="h-32 md:h-48 mx-auto transition-transform group-hover:scale-110 object-contain">
+                    </div>
+                    <h3 class="font-heading font-bold mb-8 text-sm md:text-lg">ON creatine 634gr</h3>
+                    <button class="w-full py-4 bg-cyan text-black font-black uppercase text-[10px] rounded-xl wa-buy"
+                        data-i18n="buy_now">Buy Now</button>
+                </div>
+                <div class="glass-card p-6 md:p-10 text-center group" data-sr data-product="Creaprime 570gr">
+                    <div class="mb-8 overflow-hidden rounded-2xl bg-black/50 p-6 md:p-10"><img src="img/product2.png"
+                            class="h-32 md:h-48 mx-auto transition-transform group-hover:scale-110 object-contain">
+                    </div>
+                    <h3 class="font-heading font-bold mb-8 text-sm md:text-lg">Creaprime 570gr</h3>
+                    <button class="w-full py-4 bg-cyan text-black font-black uppercase text-[10px] rounded-xl wa-buy"
+                        data-i18n="buy_now">Buy Now</button>
+                </div>
+                <div class="glass-card p-6 md:p-10 text-center group" data-sr data-product="kre alkalyn 120caps">
+                    <div class="mb-8 overflow-hidden rounded-2xl bg-black/50 p-6 md:p-10"><img src="img/product3.png"
+                            class="h-32 md:h-48 mx-auto transition-transform group-hover:scale-110 object-contain">
+                    </div>
+                    <h3 class="font-heading font-bold mb-8 text-sm md:text-lg">kre alkalyn 120caps</h3>
+                    <button class="w-full py-4 bg-cyan text-black font-black uppercase text-[10px] rounded-xl wa-buy"
+                        data-i18n="buy_now">Buy Now</button>
+                </div>
+                <div class="glass-card p-6 md:p-10 text-center group" data-sr data-product="Boron 365caps">
+                    <div class="mb-8 overflow-hidden rounded-2xl bg-black/50 p-6 md:p-10"><img src="img/product4.png"
+                            class="h-32 md:h-48 mx-auto transition-transform group-hover:scale-110 object-contain">
+                    </div>
+                    <h3 class="font-heading font-bold mb-8 text-sm md:text-lg">Boron 365caps</h3>
+                    <button class="w-full py-4 bg-cyan text-black font-black uppercase text-[10px] rounded-xl wa-buy"
+                        data-i18n="buy_now">Buy Now</button>
+                </div>
+                <div class="glass-card p-6 md:p-10 text-center group" data-sr data-product="Berberine 180caps">
+                    <div class="mb-8 overflow-hidden rounded-2xl bg-black/50 p-6 md:p-10"><img src="img/product5.png"
+                            class="h-32 md:h-48 mx-auto transition-transform group-hover:scale-110 object-contain">
+                    </div>
+                    <h3 class="font-heading font-bold mb-8 text-sm md:text-lg">Berberine 180caps</h3>
+                    <button class="w-full py-4 bg-cyan text-black font-black uppercase text-[10px] rounded-xl wa-buy"
+                        data-i18n="buy_now">Buy Now</button>
+                </div>
+                <div class="glass-card p-6 md:p-10 text-center group" data-sr data-product="Cyclic dextrine 1kg">
+                    <div class="mb-8 overflow-hidden rounded-2xl bg-black/50 p-6 md:p-10"><img src="img/product6.png"
+                            class="h-32 md:h-48 mx-auto transition-transform group-hover:scale-110 object-contain">
+                    </div>
+                    <h3 class="font-heading font-bold mb-8 text-sm md:text-lg">Cyclic dextrine 1kg</h3>
+                    <button class="w-full py-4 bg-cyan text-black font-black uppercase text-[10px] rounded-xl wa-buy"
+                        data-i18n="buy_now">Buy Now</button>
+                </div>
+                <div class="glass-card p-6 md:p-10 text-center group" data-sr data-product="L-Taurine 500gr">
+                    <div class="mb-8 overflow-hidden rounded-2xl bg-black/50 p-6 md:p-10"><img src="img/product7.png"
+                            class="h-32 md:h-48 mx-auto transition-transform group-hover:scale-110 object-contain">
+                    </div>
+                    <h3 class="font-heading font-bold mb-8 text-sm md:text-lg">L-Taurine 500gr</h3>
+                    <button class="w-full py-4 bg-cyan text-black font-black uppercase text-[10px] rounded-xl wa-buy"
+                        data-i18n="buy_now">Buy Now</button>
+                </div>
+                <div class="glass-card p-6 md:p-10 text-center group" data-sr data-product="Dextrose 1kg">
+                    <div class="mb-8 overflow-hidden rounded-2xl bg-black/50 p-6 md:p-10"><img src="img/product8.png"
+                            class="h-32 md:h-48 mx-auto transition-transform group-hover:scale-110 object-contain">
+                    </div>
+                    <h3 class="font-heading font-bold mb-8 text-sm md:text-lg">Dextrose 1kg</h3>
+                    <button class="w-full py-4 bg-cyan text-black font-black uppercase text-[10px] rounded-xl wa-buy"
+                        data-i18n="buy_now">Buy Now</button>
+                </div>
+            </div>
+
+            <!-- Enhanced See More Link -->
+            <div class="flex justify-center mt-20 w-full border-t border-white/5 pt-12" data-sr>
+                <a href="https://www.instagram.com/mindsetnutrition216/" target="_blank"
+                    class="group flex items-center justify-center gap-4 px-8 py-4 border border-cyan/30 bg-cyan/5 rounded-xl transition-all duration-300 hover:bg-cyan/10 hover:shadow-[0_0_20px_rgba(0,242,255,0.4)]">
+                    <span class="text-xs tracking-[0.2em] font-bold text-white uppercase"
+                        data-i18n="explore_more">EXPLORE MORE PRODUCTS</span>
+                    <i
+                        class="fa-brands fa-instagram text-2xl text-cyan drop-shadow-[0_0_12px_rgba(0,242,255,0.8)] transition-transform duration-300 group-hover:scale-125"></i>
+                    <span class="text-[10px] text-cyan/60 uppercase">@mindsetnutrition216</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ELITE PERFORMANCE (HIGHLIGHTS) -->
+    <section id="highlights" class="py-32 bg-white/2 overflow-hidden">
+        <div class="container mx-auto px-6">
+            <h2 class="font-heading text-4xl md:text-6xl font-black text-center uppercase tracking-widest mb-24" data-sr
+                data-i18n="section_competition">
+                <span class="text-green">Elite</span> <span class="text-cyan">Performance</span>
+            </h2>
+            <div class="grid grid-cols-2 gap-4 md:gap-10 max-w-6xl mx-auto">
+                <div class="cyber-frame aspect-square" data-sr><img src="img/comp1.jpeg"
+                        class="w-full h-full object-cover"></div>
+                <div class="cyber-frame aspect-square" data-sr><img src="img/comp2.jpeg"
+                        class="w-full h-full object-cover"></div>
+                <div class="cyber-frame aspect-square" data-sr><img src="img/comp3.jpeg"
+                        class="w-full h-full object-cover"></div>
+                <div class="cyber-frame aspect-square" data-sr><img src="img/comp4.jpeg"
+                        class="w-full h-full object-cover"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-32">
+        <div class="container mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-stretch">
+                <div class="glass-card p-10 md:p-16" data-sr>
+                    <h2 class="font-heading text-4xl font-black uppercase mb-4 text-glow-cyan"
+                        data-i18n="contact_title">Contact <span class="text-cyan">Me</span></h2>
+                    <p class="text-white/40 mb-12 uppercase tracking-widest text-[10px]" data-i18n="contact_subtitle">
+                        Start your transformation journey today.</p>
+                    <form class="space-y-6"
+                        onsubmit="event.preventDefault(); window.open('https://wa.me/21628375844', '_blank')">
+                        <div class="flex flex-col gap-3"><label
+                                class="text-[9px] uppercase font-black text-green tracking-widest ml-1"
+                                data-i18n="form_name">Name</label><input type="text" placeholder="..." required
+                                class="cyber-input"></div>
+                        <div class="flex flex-col gap-3"><label
+                                class="text-[9px] uppercase font-black text-green tracking-widest ml-1"
+                                data-i18n="form_email">Email</label><input type="email" placeholder="..." required
+                                class="cyber-input"></div>
+                        <div class="flex flex-col gap-3"><label
+                                class="text-[9px] uppercase font-black text-green tracking-widest ml-1"
+                                data-i18n="form_msg">Message</label><textarea placeholder="..." rows="5"
+                                class="cyber-input"></textarea></div>
+                        <button type="submit"
+                            class="w-full py-6 bg-gradient-to-r from-cyan to-green text-black font-black uppercase tracking-widest rounded-2xl shadow-neon-green"
+                            data-i18n="form_btn">Send Message</button>
+                    </form>
+                </div>
+                <div class="flex flex-col justify-center gap-10" data-sr>
+                    <div class="space-y-4">
+                        <h3 class="text-4xl font-black uppercase leading-tight" data-i18n="contact_coach_title">Connect
+                            with <span class="text-green text-glow-green">Coach</span></h3>
+                        <p class="text-white/40 text-lg uppercase tracking-widest text-xs"
+                            data-i18n="contact_coach_subtitle">Follow the journey and get
+                            daily fitness motivation.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <a href="https://www.instagram.com/natty__lifestyle/" target="_blank"
+                            class="glass-card p-8 flex flex-col items-center gap-4 group hover:border-cyan hover:shadow-neon-cyan"><i
+                                class="fa-brands fa-instagram text-5xl text-cyan transition-transform group-hover:scale-110"></i><span
+                                class="font-black text-sm uppercase tracking-widest">Instagram</span><span
+                                class="text-[10px] text-white/40">@natty__lifestyle</span></a>
+                        <a href="https://www.facebook.com/oussema.farhani.50/" target="_blank"
+                            class="glass-card p-8 flex flex-col items-center gap-4 group hover:border-cyan hover:shadow-neon-cyan"><i
+                                class="fa-brands fa-facebook text-5xl text-cyan transition-transform group-hover:scale-110"></i><span
+                                class="font-black text-sm uppercase tracking-widest">Facebook</span><span
+                                class="text-[10px] text-white/40">Oussema Farhani</span></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-24 border-t border-white/5 bg-black/50 backdrop-blur-3xl">
+        <div class="container mx-auto px-6 flex flex-col items-center text-center">
+            <img src="img/logo.png" class="w-24 mb-12 opacity-80 cursor-pointer">
+            <p class="text-white/40 text-[10px] uppercase tracking-[4px] mb-12" data-i18n="footer_rights">© 2026
+                OussemaFarhani. All Rights Reserved.</p>
+            <div class="flex gap-10">
+                <a href="https://www.instagram.com/natty__lifestyle/" target="_blank"
+                    class="text-white/20 hover:text-cyan text-2xl transition-all"><i
+                        class="fa-brands fa-instagram"></i></a>
+                <a href="https://www.facebook.com/oussema.farhani.50/" target="_blank"
+                    class="text-white/20 hover:text-cyan text-2xl transition-all"><i
+                        class="fa-brands fa-facebook"></i></a>
+                <a href="https://wa.me/21628375844" target="_blank"
+                    class="text-white/20 hover:text-cyan text-2xl transition-all"><i
+                        class="fa-brands fa-whatsapp"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOAT WA -->
+    <a href="https://wa.me/21628375844" target="_blank"
+        class="fixed bottom-10 right-10 w-16 h-16 bg-[#25d366] text-white flex items-center justify-center rounded-full shadow-[0_15px_30px_rgba(0,0,0,0.4)] z-[9900] hover:scale-115 active:scale-95 transition-all text-3xl"><i
+            class="fa-brands fa-whatsapp"></i></a>
+
+    <script>
+        const WA_LINK = "21628375844";
+        const translations = {
+            en: {
+                nav_results: "Results", nav_coaching: "Coaching", nav_assessment: "Assessment", nav_shop: "Shop", nav_contact: "Contact", book_call: "Book a Call", buy_now: "Buy Now",
+                hero_title: "TRANSFORM YOUR <br><span class='text-green text-glow-green'>PHYSIQUE</span> <br><span class='text-cyan text-glow-cyan'>TODAY</span>",
+                hero_subtitle: "Elite online coaching designed to build muscle, burn fat, and create sustainable lifestyle changes.",
+                hero_btn_results: "See Results",
+                section_results: "<span class='text-green'>Success</span> <span class='text-cyan'>Stories</span>",
+                section_coaching: "<span class='text-green'>Coaching</span> <span class='text-cyan'>Services</span>",
+                section_shop: "Mindset <span class='text-cyan'>Nutrition</span>",
+                marquee_text: "🔥 500+ TRUSTED CLIENTS • ELITE COACHING • REAL TRANSFORMATIONS • 24/7 SUPPORT •",
+                section_competition: "<span class='text-green'>Elite</span> <span class='text-cyan'>Performance</span>",
+                explore_more: "EXPLORE MORE PRODUCTS",
+                badge_success: "Verified",
+                verified_trans: "Verified Transformation",
+                card_pt: "Workout Plan (All Sports)", card_pt_desc: "Custom training programs for all types of sports, designed for your specific goals.",
+                card_online: "Elite Online Coaching", card_online_desc: "Full digital transformation with daily follow-ups. Includes optional Zoom or without zoom sessions for technique correction.",
+                card_nutrition: "Sport & Therapeutic Nutrition", card_nutrition_desc: "Fundamentals of personalized nutrition and therapeutic protocols to optimize health and performance.",
+                assessment_title: "<span class='text-green'>Deep</span> <span class='text-cyan'>Assessment</span>",
+                form_block1: "Block 1: Physical Bio", form_block2: "Block 2: Lifestyle & Energy", form_block3: "Block 3: Nutrition & Habits", form_block4: "Block 4: Training History",
+                form_metabolism: "Metabolism Type", form_diseases: "Pathologies/Diseases", form_injuries: "Old Injuries", form_allergies: "Allergies",
+                form_sleep_cycle: "Wake up / Sleep Time", form_train_time: "Training Time Preference", form_sleep_qual: "Sleep Quality (1-10)", form_energy: "Energy Level (1-10)",
+                form_fatigue: "Chronic Fatigue?", form_stress: "Stress Level (1-10)", form_lifestyle: "Lifestyle Type", form_work: "Work Type",
+                form_dairy: "Dairy?", form_gluten: "Gluten?", form_sugar: "Sugar?", form_hydration: "Water/Day",
+                form_habits: "Smoking / Alcohol / Stimulants", form_digestion: "Digestive Issues?", form_diet: "Typical Diet Example", form_dislikes: "Foods You Dislike",
+                form_history: "Typical Training Example", form_difficulties: "Exercises to Avoid / Difficulties", form_btn_assess: "Send Assessment to Coach",
+                calc_title: "<span class='text-green'>Body</span> <span class='text-cyan'>Estimator</span>",
+                calc_weight: "Weight (kg)", calc_target: "Target (kg)",
+                calc_height: "Height (cm)", calc_age: "Age",
+                calc_activity: "Activity Level", calc_btn: "Analyze Body Stats",
+                activity_sedentary: "Sedentary (Office job)", activity_light: "Light (1-2 days/wk)",
+                activity_moderate: "Moderate (3-5 days/wk)", activity_very: "Very Active (6-7 days/wk)",
+                res_cals: "Daily Calories", res_bmi: "BMI Score", res_status: "Status", res_timeline: "Timeline",
+                res_prog: "Recommended Program",
+                contact_title: "Contact Me", contact_subtitle: "Start your transformation journey today.",
+                contact_coach_title: "Connect with <span class='text-green text-glow-green'>Coach</span>", contact_coach_subtitle: "Follow the journey and get daily fitness motivation.",
+                form_name: "Name", form_email: "Email", form_msg: "Message", form_btn: "Send Message",
+                footer_rights: "Designed & Developed by Yasin | © 2026 YSN STUDIO"
+            },
+            fr: {
+                nav_results: "Résultats", nav_coaching: "Coaching", nav_assessment: "Évaluation", nav_shop: "Boutique", nav_contact: "Contact", book_call: "RDV Coaching", buy_now: "Acheter",
+                hero_title: "TRANSFORMEZ VOTRE <br><span class='text-green text-glow-green'>PHYSIQUE</span> <br><span class='text-cyan text-glow-cyan'>DÈS AUJOURD'HUI</span>",
+                hero_subtitle: "Coaching d'élite conçu pour créer des changements durables.",
+                hero_btn_results: "Voir Résultats",
+                section_results: "<span class='text-green'>Histoires</span> <span class='text-cyan'>de Succès</span>",
+                section_coaching: "<span class='text-green'>Services</span> <span class='text-cyan'>Coaching</span>",
+                section_shop: "Mindset <span class='text-cyan'>Nutrition</span>",
+                marquee_text: "🔥 +500 CLIENTS DE CONFIANCE • COACHING D'ÉLITE • TRANSFORMATIONS RÉELLES • SUPPORT 24/7 •",
+                section_competition: "<span class='text-green'>Performance</span> <span class='text-cyan'>d'Élite</span>",
+                explore_more: "EXPLORER PLUS DE PRODUITS",
+                badge_success: "Vérifié",
+                verified_trans: "Transformation Vérifiée",
+                card_pt: "Programme Entraînement (Tous Sports)", card_pt_desc: "Programmes d'entraînement personnalisés pour tous types de sports.",
+                card_online: "Coaching en Ligne Élite", card_online_desc: "Transformation digitale complète avec suivi quotidien. Inclut des sessions Zoom.",
+                card_nutrition: "Nutrition Sportive & Thérapeutique", card_nutrition_desc: "Nutrition personnalisée et protocoles thérapeutiques pour optimiser la santé.",
+                assessment_title: "<span class='text-green'>Évaluation</span> <span class='text-cyan'>Approfondie</span>",
+                form_block1: "Bloc 1: Bio Physique", form_block2: "Bloc 2: Mode de Vie & Énergie", form_block3: "Bloc 3: Nutrition & Habitudes", form_block4: "Bloc 4: Historique d'Entraînement",
+                form_metabolism: "Type de Métabolisme", form_diseases: "Pathologies/Maladies", form_injuries: "Blessures", form_allergies: "Allergies",
+                form_sleep_cycle: "Réveil / Sommeil", form_train_time: "Préférence d'Entraînement", form_sleep_qual: "Qualité du Sommeil (1-10)", form_energy: "Niveau d'Énergie (1-10)",
+                form_fatigue: "Fatigue Chronique ?", form_stress: "Stress (1-10)", form_lifestyle: "Mode de Vie", form_work: "Travail",
+                form_dairy: "Lactose ?", form_gluten: "Gluten ?", form_sugar: "Sucre ?", form_hydration: "Eau / Jour",
+                form_habits: "Tabac / Alcool / Stimulants", form_digestion: "Digestion ?", form_diet: "Exemple de Régime", form_dislikes: "Aliments Détestés",
+                form_history: "Exemple d'Entraînement", form_difficulties: "Exercices à Éviter", form_btn_assess: "Envoyer l'Évaluation",
+                calc_title: "<span class='text-green'>Analyse</span> <span class='text-cyan'>Corporelle</span>",
+                calc_weight: "Poids (kg)", calc_target: "Cible (kg)",
+                calc_height: "Taille (cm)", calc_age: "Âge",
+                calc_activity: "Activité", calc_btn: "Lancer l'Analyse",
+                res_cals: "Calories Quotidiennes", res_bmi: "Score BMI", res_status: "Statut", res_timeline: "Durée",
+                res_prog: "Programme Recommandé",
+                contact_title: "Contactez-Moi", contact_subtitle: "Commencez votre transformation dès aujourd'hui.",
+                contact_coach_title: "Connectez-vous avec le <span class='text-green text-glow-green'>Coach</span>", contact_coach_subtitle: "Suivez le parcours et obtenez une motivation fitness quotidienne.",
+                form_name: "Nom", form_email: "Email", form_msg: "Message", form_btn: "Envoyer Message",
+                footer_rights: "Designed & Developed by Yasin | © 2026 YSN STUDIO"
+            },
+            de: {
+                nav_results: "Ergebnisse", nav_coaching: "Coaching", nav_assessment: "Bewertung", nav_shop: "Shop", nav_contact: "Kontakt", book_call: "Termin Buchen", buy_now: "Jetzt Kaufen",
+                hero_title: "TRANSFORMIEREN SIE IHREN <br><span class='text-green text-glow-green'>KÖRPER</span> <br><span class='text-cyan text-glow-cyan'>HEUTE</span>",
+                hero_subtitle: "Elite-Online-Coaching für Muskelaufbau, Fettverbrennung und nachhaltige Veränderungen.",
+                hero_btn_results: "Ergebnisse ansehen",
+                section_results: "<span class='text-green'>Erfolgs</span> <span class='text-cyan'>geschichten</span>",
+                section_coaching: "<span class='text-green'>Coaching</span> <span class='text-cyan'>Dienstleistungen</span>",
+                section_shop: "Mindset <span class='text-cyan'>Ernährung</span>",
+                marquee_text: "🔥 500+ VERTRAUTE KUNDEN • ELITE COACHING • ECHTE TRANSFORMATIONEN • 24/7 SUPPORT •",
+                section_competition: "<span class='text-green'>Elite</span> <span class='text-cyan'>Leistung</span>",
+                explore_more: "MEHR PRODUKTE ENTDECKEN",
+                badge_success: "Verifiziert",
+                verified_trans: "Verifizierte Transformation",
+                card_pt: "Trainingsplan (Alle Sportarten)", card_pt_desc: "Maßgeschneiderte Trainingsprogramme für alle Sportarten, entwickelt für Ihre Ziele.",
+                card_online: "Elite Online Coaching", card_online_desc: "Vollständige digitale Transformation mit täglicher Betreuung. Inklusive optionaler Zoom-Sitzungen.",
+                card_nutrition: "Sport- & Therapeutische Ernährung", card_nutrition_desc: "Grundlagen der personalisierten Ernährung und therapeutische Protokolle zur Optimierung.",
+                assessment_title: "<span class='text-green'>Tiefen</span> <span class='text-cyan'>Analyse</span>",
+                form_block1: "Block 1: Bio-Physisch", form_block2: "Block 2: Lifestyle & Energie", form_block3: "Block 3: Ernährung & Gewohnheiten", form_block4: "Block 4: Trainingshistorie",
+                form_metabolism: "Stoffwechseltyp", form_diseases: "Krankheiten", form_injuries: "Alte Verletzungen", form_allergies: "Allergien",
+                form_sleep_cycle: "Aufwach- / Schlafenszeit", form_train_time: "Trainingszeit-Präferenz", form_sleep_qual: "Schlafqualität (1-10)", form_energy: "Energielevel (1-10)",
+                form_fatigue: "Chronische Müdigkeit?", form_stress: "Stresslevel (1-10)", form_lifestyle: "Lebensstil", form_work: "Beruf",
+                form_dairy: "Laktose?", form_gluten: "Gluten?", form_sugar: "Zucker?", form_hydration: "Wasser / Tag",
+                form_habits: "Rauchen / Alkohol / Stimulanzien", form_digestion: "Verdauungsprobleme?", form_diet: "Typische Ernährung", form_dislikes: "Abgelehnte Lebensmittel",
+                form_history: "Typisches Training", form_difficulties: "Zu vermeidende Übungen", form_btn_assess: "Bewertung an Coach senden",
+                calc_title: "<span class='text-green'>Körper</span> <span class='text-cyan'>Analyse</span>",
+                calc_weight: "Gewicht (kg)", calc_target: "Ziel (kg)",
+                calc_height: "Größe (cm)", calc_age: "Alter",
+                calc_activity: "Aktivitätslevel", calc_btn: "Körperwerte analysieren",
+                res_cals: "Tägliche Kalorien", res_bmi: "BMI Score", res_status: "Status", res_timeline: "Zeitraum",
+                res_prog: "Empfohlenes Programm",
+                contact_title: "Kontaktieren Sie mich", contact_subtitle: "Beginnen Sie heute Ihre Transformationsreise.",
+                contact_coach_title: "Vernetzen Sie sich mit dem <span class='text-green text-glow-green'>Coach</span>", contact_coach_subtitle: "Folgen Sie der Reise und erhalten Sie tägliche Fitness-Motivation.",
+                form_name: "Name", form_email: "Email", form_msg: "Nachricht", form_btn: "Nachricht Senden",
+                footer_rights: "Designed & Developed by Yasin | © 2026 YSN STUDIO"
+            }
+        };
+
+        const flags = { en: "img/us.png", fr: "img/france.png", de: "img/germany.png" };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            let curL = localStorage.getItem('of_lang') || 'en';
+            function setL(l) {
+                const t = translations[l] || translations.en;
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const k = el.getAttribute('data-i18n');
+                    if (t[k]) el.innerHTML = t[k];
+                });
+                document.getElementById('display-flag').src = flags[l];
+                document.getElementById('display-lang').innerText = l.toUpperCase();
+                localStorage.setItem('of_lang', l); curL = l;
+            }
+            setL(curL);
+
+            const trig = document.getElementById('lang-trigger');
+            const list = document.getElementById('lang-list');
+            trig.onclick = (e) => { e.stopPropagation(); list.classList.toggle('opacity-100'); list.classList.toggle('pointer-events-auto'); list.classList.toggle('scale-100'); };
+            window.onclick = () => list.classList.remove('opacity-100', 'pointer-events-auto', 'scale-100');
+            document.querySelectorAll('#lang-list li').forEach(li => { li.onclick = () => setL(li.dataset.lang); });
+
+            const menuBtn = document.getElementById('menu-btn');
+            const navMenu = document.getElementById('nav-menu');
+            menuBtn.onclick = () => {
+                navMenu.classList.toggle('active');
+                const spans = menuBtn.querySelectorAll('span');
+                spans[0].classList.toggle('rotate-45'); spans[0].classList.toggle('translate-y-2');
+                spans[1].classList.toggle('opacity-0');
+                spans[2].classList.toggle('-rotate-45'); spans[2].classList.toggle('-translate-y-2');
+            };
+
+            const cForm = document.getElementById('calc-form');
+            const cResult = document.getElementById('calc-result');
+            cForm.onsubmit = (e) => {
+                e.preventDefault();
+                const w = parseFloat(document.getElementById('weight').value);
+                const h = parseFloat(document.getElementById('height').value);
+                const a = parseInt(document.getElementById('age').value);
+                const g = document.getElementById('gender').value;
+                const act = parseFloat(document.getElementById('activity').value);
+                const target = parseFloat(document.getElementById('target-weight').value);
+                let bmr = (10 * w) + (6.25 * h) - (5 * a); bmr = (g === 'male') ? bmr + 5 : bmr - 161;
+                const tdee = Math.round(bmr * act);
+                const bmi = (w / ((h / 100) * (h / 100))).toFixed(1);
+                let status = "Normal";
+                if (bmi < 18.5) status = "Underweight"; else if (bmi >= 25 && bmi < 30) status = "Overweight"; else if (bmi >= 30) status = "Obese";
+                const diff = Math.abs(w - target); const m = (diff / 2).toFixed(1);
+                document.getElementById('res-val').innerText = `${tdee} kcal`;
+                document.getElementById('res-bmi-val').innerText = bmi;
+                document.getElementById('res-status-val').innerText = status;
+                document.getElementById('res-time').innerText = `${m} ${curL === 'fr' ? 'Mois' : 'Months'}`;
+                let prog = "Maintenance"; if (w < target) prog = "Mass Multiplier (Bulk)"; else if (w > target) prog = "Extreme Fat Shred (Cut)";
+                document.getElementById('res-prog-val').innerText = prog;
+                cResult.classList.remove('hidden'); cResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            };
+
+            /* Progress Bar Logic */
+            const aForm = document.getElementById('assessment-form');
+            const progBar = document.getElementById('form-progress');
+            const inputs = aForm.querySelectorAll('input, select, textarea');
+
+            const updateProgress = () => {
+                let total = inputs.length;
+                let filled = 0;
+                inputs.forEach(input => { if (input.value.trim() !== "") filled++; });
+                const perc = (filled / total) * 100;
+                progBar.style.width = `${perc}%`;
+            };
+            inputs.forEach(i => i.addEventListener('input', updateProgress));
+
+            window.sendAssessment = () => {
+                const fields = {
+                    Metabolism: document.getElementById('metabolism').value,
+                    Diseases: document.getElementById('diseases').value,
+                    Injuries: document.getElementById('injuries').value,
+                    Allergies: document.getElementById('allergies').value,
+                    Sleep_Cycle: document.getElementById('sleep_time').value,
+                    Train_Time: document.getElementById('training_time').value,
+                    Sleep_Qual: document.getElementById('sleep_quality').value,
+                    Energy: document.getElementById('energy').value,
+                    Fatigue: document.getElementById('fatigue').value,
+                    Stress: document.getElementById('stress').value,
+                    Lifestyle: document.getElementById('lifestyle').value,
+                    Work: document.getElementById('work').value,
+                    Dairy: document.getElementById('dairy').value,
+                    Gluten: document.getElementById('gluten').value,
+                    Sugar: document.getElementById('sugar').value,
+                    Hydration: document.getElementById('water').value,
+                    Habits: document.getElementById('habits').value,
+                    Digestion: document.getElementById('digestion').value,
+                    Diet: document.getElementById('diet').value,
+                    Dislikes: document.getElementById('disliked').value,
+                    History: document.getElementById('training_history').value,
+                    Difficulties: document.getElementById('avoid_ex').value
+                };
+
+                let msg = "*NEW ELITE ASSESSMENT*%0A%0A";
+                for (const [key, val] of Object.entries(fields)) {
+                    msg += `- ${key}: ${val ? val : 'N/A'}%0A`;
+                }
+
+                window.open(`https://wa.me/${WA_LINK}?text=${msg}`, '_blank');
+            };
+
+            const revealObs = new IntersectionObserver((entries) => {
+                entries.forEach(en => { if (en.isIntersecting) en.target.classList.add('reveal-active'); });
+            }, { threshold: 0.1 });
+            document.querySelectorAll('[data-sr]').forEach(el => { el.classList.add('reveal-init'); revealObs.observe(el); });
+
+            document.querySelectorAll('.wa-buy').forEach(btn => {
+                btn.onclick = () => {
+                    const item = btn.closest('[data-product]').dataset.product;
+                    // Updated to link specifically to Shop Instagram (Mindset Nutrition)
+                    window.open(`https://www.instagram.com/mindsetnutrition216/`, '_blank');
+                };
+            });
+        });
+    </script>
+    <style>
+        .reveal-init {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .reveal-active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .animate-fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</body>
+
+</html>
